@@ -146,6 +146,8 @@ class TechemApiMock:
         self.login_count = 0
         self.refresh_count = 0
         self.refresh_fails = False
+        # Refuse periods starting before this day, like a tenancy start.
+        self.access_from: date | None = None
 
     # -- request handling -------------------------------------------------
 
@@ -238,6 +240,15 @@ class TechemApiMock:
 
         begin = datetime.fromisoformat(graph["periodBegin"]).date()
         end = datetime.fromisoformat(graph["periodEnd"]).date()
+
+        if self.access_from is not None and begin < self.access_from:
+            return FakeResponse(
+                200,
+                {
+                    "data": None,
+                    "errors": [{"message": "invalid-nobject-access-for-period"}],
+                },
+            )
 
         points = [
             (day, value)

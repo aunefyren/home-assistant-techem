@@ -48,12 +48,14 @@
           "scan_interval": "Hours between updates",
           "cold_water_price": "Cold water price",
           "hot_water_price": "Hot water price",
-          "heating_price": "Heating price"
+          "heating_price": "Heating price",
+          "radiator_price": "Heating (radiator) price"
         },
         "data_description": {
           "cold_water_price": "Per cubic metre, in your Home Assistant currency.",
           "hot_water_price": "Per cubic metre, in your Home Assistant currency.",
-          "heating_price": "Per kWh, in your Home Assistant currency."
+          "heating_price": "Per kWh, in your Home Assistant currency.",
+          "radiator_price": "Per unit, in your Home Assistant currency. Heat cost allocator units have no fixed kWh value; use the price per unit from your heating account if you know it."
         }
       }
     }
@@ -149,6 +151,36 @@
       },
       "heating_previous_daily_average": {
         "name": "Heating previous daily average"
+      },
+      "radiator_year_to_date": {
+        "name": "Heating (radiator) this year"
+      },
+      "radiator_previous_year": {
+        "name": "Heating (radiator) same period last year"
+      },
+      "radiator_daily_average": {
+        "name": "Heating (radiator) daily average"
+      },
+      "radiator_last_reading": {
+        "name": "Heating (radiator) last reading"
+      },
+      "radiator_year_change": {
+        "name": "Heating (radiator) vs last year"
+      },
+      "radiator_average_change": {
+        "name": "Heating (radiator) vs previous period"
+      },
+      "radiator_property_comparison": {
+        "name": "Heating (radiator) vs building average"
+      },
+      "radiator_last_reading_date": {
+        "name": "Heating (radiator) reading date"
+      },
+      "radiator_building_average": {
+        "name": "Heating (radiator) building average"
+      },
+      "radiator_previous_daily_average": {
+        "name": "Heating (radiator) previous daily average"
       }
     }
   }

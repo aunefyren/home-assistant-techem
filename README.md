@@ -79,6 +79,7 @@ quantity the integration writes an external statistic:
 | Cold water | `techem:<unit>_cold_water_volume` (m³) |
 | Hot water | `techem:<unit>_hot_water_volume` (m³) |
 | District heating | `techem:<unit>_heat_energy` (kWh) |
+| Radiator heat cost allocators | `techem:<unit>_hca` (units) |
 
 The exact IDs are in the `statistic_id` attribute of every Techem sensor. The
 sensors themselves are deliberately not offered to the Energy dashboard: they
@@ -93,6 +94,9 @@ would be stamped with the time Home Assistant polled, two days after the fact.
    cold water, once for hot water. They come from separate meters, so
    together they are your unit's total water use.
 4. Under **Gas consumption**, add the heating statistic. See below for why.
+   Radiator heat cost allocators report units rather than kWh, so the Energy
+   dashboard cannot use them. They are still available as sensors and in
+   statistics graphs.
 5. Leave **flow rate** fields empty. Techem reports once a day, so there is no
    real-time rate to show.
 6. For costs, see [Cost tracking](#cost-tracking).
@@ -249,7 +253,7 @@ yours during setup.
 | Server | Status |
 | --- | --- |
 | `techemadmin.no` (Norway, beboer.techemadmin.no) | Verified against a real account |
-| `techemadmin.dk` (Denmark) | Serves an identical API; untested with a real account |
+| `techemadmin.dk` (Denmark, app.techem.dk) | Verified against a real account with radiator heat cost allocators |
 | Other hostname | Can be typed in; must expose `/analytics/graphql` |
 
 > [!WARNING]

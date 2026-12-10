@@ -47,7 +47,7 @@ class TechemQuantity:
 
     key: str
     translation_key: str
-    device_class: SensorDeviceClass
+    device_class: SensorDeviceClass | None
     unit: str
     # Recorder unit conversion class for long-term statistics; see
     # homeassistant.util.unit_conversion.
@@ -76,6 +76,14 @@ QUANTITIES: dict[str, TechemQuantity] = {
         device_class=SensorDeviceClass.WATER,
         unit=UnitOfVolume.CUBIC_METERS,
         unit_class="volume",
+    ),
+    # Heat cost allocator units have no fixed energy value.
+    "hca": TechemQuantity(
+        key="hca",
+        translation_key="radiator",
+        device_class=None,
+        unit="units",
+        unit_class=None,
     ),
     "heat-energy": TechemQuantity(
         key="heat-energy",

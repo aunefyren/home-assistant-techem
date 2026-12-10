@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from functools import partial
 
 import pytest
@@ -338,3 +338,36 @@ async def test_cost_statistic_uses_configured_currency(
     )
     assert metadata[cost_id][1]["unit_of_measurement"] == "NOK"
     assert VALID_STATISTIC_ID.match(cost_id)
+
+
+async def test_backfill_survives_period_before_move_in(
+    hass: HomeAssistant, client: TechemClient, api: TechemApiMock
+) -> None:
+    """A year starting before the tenancy is fetched month by month."""
+    await client.async_login()
+    quantity = QUANTITIES[HOT]
+    history = api.history[HOT]
+    middle = history[len(history) // 2][0]
+    api.access_from = (middle.replace(day=28) + timedelta(days=4)).replace(day=1)
+
+    await async_import_statistics(hass, client, MOCK_OBJECT_ID, quantity, history)
+
+    rows = await read_sums(hass, statistic_id_for(MOCK_OBJECT_ID, quantity))
+    expected = [day for day, _ in history if day >= api.access_from]
+    assert rows
+    assert [row[0] for row in rows] == expected
+
+
+async def test_backfill_other_errors_still_abort(
+    hass: HomeAssistant, client: TechemClient, api: TechemApiMock
+) -> None:
+    """Errors other than a refused period still stop the backfill."""
+    await client.async_login()
+    quantity = QUANTITIES[HOT]
+    api.query_error = "something-else-went-wrong"
+
+    await async_import_statistics(
+        hass, client, MOCK_OBJECT_ID, quantity, api.history[HOT]
+    )
+
+    assert await read_sums(hass, statistic_id_for(MOCK_OBJECT_ID, quantity)) == []

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. This project follows
 ## [Unreleased]
 
 ### Added
+- Radiator heat cost allocators (`hca`), as used in Danish units. They are
+  reported in allocator units and imported as `techem:<unit>_hca`.
 - Optional cost tracking. Set a price per quantity under *Configure* and the
   integration writes a matching `techem:<unit>_<quantity>_cost` statistic in
   your Home Assistant currency. Pick it in the Energy dashboard as the
@@ -20,6 +22,9 @@ All notable changes to this project are documented here. This project follows
   the brand assets shipped with the integration.
 
 ### Fixed
+- History backfill no longer fails for tenants who moved in after the start
+  of a year. Techem refuses periods that begin before the tenancy, which
+  aborted the whole import; that year is now fetched month by month (#4).
 - The daily average sensors no longer trigger Home Assistant's "impossible
   state class" warning. They are rates rather than totals, so they now carry
   no water or energy device class; unit and history are unchanged.
