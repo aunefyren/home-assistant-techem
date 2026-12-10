@@ -34,6 +34,9 @@ from homeassistant.util import dt as dt_util
 from .api import TechemClient, TechemError
 from .const import DOMAIN, MAX_BACKFILL_YEARS, TechemQuantity
 
+# Returned for periods starting before the tenancy.
+NO_ACCESS_FOR_PERIOD = "invalid-nobject-access-for-period"
+
 _LOGGER = logging.getLogger(__name__)
 
 # How far back to hunt for the statistics bucket preceding the resync window.
@@ -212,9 +215,20 @@ async def _async_fetch_full_history(
         period_begin = date(year, 1, 1)
         period_end = min(date(year, 12, 31), today)
 
-        series = await client.async_get_daily_series(
-            object_id, quantity.key, period_begin, period_end
-        )
+        try:
+            series = await client.async_get_daily_series(
+                object_id, quantity.key, period_begin, period_end
+            )
+        except TechemError as err:
+            if NO_ACCESS_FOR_PERIOD not in str(err):
+                raise
+            # Techem refuses the whole year; keep the months we may access.
+            collected.update(
+                await _async_fetch_months(
+                    client, object_id, quantity, period_begin, period_end
+                )
+            )
+            break
         if not series:
             # Stop once history runs out, but tolerate an empty current year:
             # early in January nothing has been reported yet.
@@ -225,3 +239,29 @@ async def _async_fetch_full_history(
         collected.update(dict(series))
 
     return sorted(collected.items())
+
+
+async def _async_fetch_months(
+    client: TechemClient,
+    object_id: str,
+    quantity: TechemQuantity,
+    period_begin: date,
+    period_end: date,
+) -> dict[date, float]:
+    """Fetch a period month by month, skipping months Techem refuses."""
+    collected: dict[date, float] = {}
+    month_begin = period_begin
+    while month_begin <= period_end:
+        next_month = (month_begin.replace(day=28) + timedelta(days=4)).replace(day=1)
+        month_end = min(next_month - timedelta(days=1), period_end)
+        try:
+            collected.update(
+                await client.async_get_daily_series(
+                    object_id, quantity.key, month_begin, month_end
+                )
+            )
+        except TechemError as err:
+            if NO_ACCESS_FOR_PERIOD not in str(err):
+                raise
+        month_begin = next_month
+    return collected

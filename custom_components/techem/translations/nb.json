@@ -48,12 +48,14 @@
           "scan_interval": "Timer mellom oppdateringer",
           "cold_water_price": "Pris for kaldtvann",
           "hot_water_price": "Pris for varmtvann",
-          "heating_price": "Pris for oppvarming"
+          "heating_price": "Pris for oppvarming",
+          "radiator_price": "Pris oppvarming (radiator)"
         },
         "data_description": {
           "cold_water_price": "Per kubikkmeter, i valutaen Home Assistant er satt opp med.",
           "hot_water_price": "Per kubikkmeter, i valutaen Home Assistant er satt opp med.",
-          "heating_price": "Per kWh, i valutaen Home Assistant er satt opp med."
+          "heating_price": "Per kWh, i valutaen Home Assistant er satt opp med.",
+          "radiator_price": "Per enhet, i Home Assistant-valutaen din. Enheter fra varmefordelingsmålere har ingen fast kWh-verdi; bruk enhetsprisen fra varmeregnskapet hvis du kjenner den."
         }
       }
     }
@@ -149,6 +151,36 @@
       },
       "heating_previous_daily_average": {
         "name": "Oppvarming forrige daglige snitt"
+      },
+      "radiator_year_to_date": {
+        "name": "Oppvarming (radiator) i år"
+      },
+      "radiator_previous_year": {
+        "name": "Oppvarming (radiator) samme periode i fjor"
+      },
+      "radiator_daily_average": {
+        "name": "Oppvarming (radiator) daglig snitt"
+      },
+      "radiator_last_reading": {
+        "name": "Oppvarming (radiator) siste avlesning"
+      },
+      "radiator_year_change": {
+        "name": "Oppvarming (radiator) mot i fjor"
+      },
+      "radiator_average_change": {
+        "name": "Oppvarming (radiator) mot forrige periode"
+      },
+      "radiator_property_comparison": {
+        "name": "Oppvarming (radiator) mot snittet i bygget"
+      },
+      "radiator_last_reading_date": {
+        "name": "Oppvarming (radiator) avlesningsdato"
+      },
+      "radiator_building_average": {
+        "name": "Oppvarming (radiator) snitt i bygget"
+      },
+      "radiator_previous_daily_average": {
+        "name": "Oppvarming (radiator) forrige daglige snitt"
       }
     }
   }
